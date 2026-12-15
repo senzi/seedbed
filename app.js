@@ -142,3 +142,23 @@ const dismiss=document.querySelector('.dismiss')
 if(dismiss) document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!event.defaultPrevented) dismiss.click()
 })
+
+const themeButton=document.querySelector('.theme')
+const root=document.documentElement
+function setTheme(value){
+ const dark=value==='dark'
+ root.dataset.theme=dark?'dark':'light'
+ themeButton.title=dark?'切换到浅色主题':'切换到深色主题'
+ themeButton.setAttribute('aria-label',themeButton.title)
+}
+setTheme(root.dataset.theme)
+themeButton.onclick=()=>{
+ setTheme(root.dataset.theme==='dark'?'light':'dark')
+ try{localStorage.setItem('seedbed-theme',root.dataset.theme)}catch{}
+}
+window.addEventListener('storage',event=>{
+ if(event.key==='seedbed-theme'||event.key===null)setTheme(event.newValue)
+})
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)try{setTheme(localStorage.getItem('seedbed-theme'))}catch{}
+})
