@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "seedbed",
+  "compatibility_date": "2026-07-30",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "seed.closeai.moe", "custom_domain": true }
+  ],
+  "assets": { "directory": "./dist" }
+}
